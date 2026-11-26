@@ -6,22 +6,27 @@
 
 ## The entry
 
+A one-line diagnosis from an AI therapist, written for the make.fun
+bounty "Your AI Therapist's Diagnosis":
+
 > Diagnosis: high-functioning overthinker with a severe case of asking a chatbot for permission to feel things. Prescription: feel one (1) feeling, unprompted, before lunch.
 
-A one-line diagnosis from an AI therapist: the patient overthinks everything and has started asking a chatbot for permission to feel things, so the prescription is to feel exactly one feeling, unprompted, before lunch.
+The joke: the patient is diagnosed with outsourcing their own feelings
+to a chatbot, and the prescription is to feel exactly one feeling,
+unprompted, before lunch — a tiny, concrete first step back to being
+human.
 
-## Running it
+## How to run
 
-`main.py` is a dependency-free Python 3 program (standard library only). It validates the entry text, writes it to `entry.txt` inside the output directory, and reads the file back to verify the contents match exactly.
+`main.py` is a standard-library-only Python program. It validates the
+entry (single line, 1–200 characters), writes it to `entry.txt` inside
+the directory named by the `MAKEFUN_OUTPUT_DIR` environment variable
+(default `output`), then reads the file back and verifies the content
+matches the entry exactly.
 
 ```sh
-python3 main.py
+MAKEFUN_OUTPUT_DIR=output python3 main.py
 ```
 
-By default the output goes to an `output/` directory. Set the `MAKEFUN_OUTPUT_DIR` environment variable to choose a different location:
-
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
-```
-
-The program exits with status 0 on success and a non-zero status (with an explanation on stderr) if validation or verification fails.
+It exits with status 0 on success and a non-zero status with a message
+on stderr if validation or verification fails.
